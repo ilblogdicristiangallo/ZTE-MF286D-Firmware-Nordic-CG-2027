@@ -1,5 +1,7 @@
 # Nordic CG14 per ZTE MF286D
 
+**Italiano** | [English](README.en.md)
+
 Nordic CG14 è una versione modificata dell'interfaccia web del firmware Nordic B14 per il router 4G ZTE MF286D, sviluppata da Cristian Gallo per [Il Blog di Cristian Gallo](https://www.ilblogdicristiangallo.com). Uscita prevista: 2027.
 
 Il progetto è in fase di test: l'interfaccia è stata provata in un simulatore, non ancora su un router vero.
