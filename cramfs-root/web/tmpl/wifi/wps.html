@@ -1,0 +1,180 @@
+<div id="innerContainer">
+    <div class="row header-row">
+        <div class="col-xs-1">
+            <a href="#wifi_main_chip1">
+                <img alt="" src="img/arrow-back.png?v=1713928932701">
+            </a>
+        </div>
+        <div class="col-xs-11">
+            <div class="form-title form-title-multi">
+                <h1 data-trans='wifi_wireless_settings'></h1>
+                <p data-trans="wifi_main_sub_title"></p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-1 margin-top-15">
+        </div>
+        <div class="col-xs-11">
+
+<div class="form-body">
+	<div class="row meun-nav-new">
+        <a href="#home">
+            <img alt="" src="img/Wi-Fi_nav.png?v=1713928932701">
+        </a>
+    </div>
+	<form id="frmWifiSwitch" role="form">
+        <div class="content margin-top-20">
+            <div class="row form-group" data-bind="visible: hasWifiSwitch">
+                <label class="col-xs-4 side-right" data-trans="wifi_switch"></label>
+                <div class="col-xs-6">
+                    <div class="row">
+                        <div class="col-xs-4">
+                            <input type="radio" name="wifi_switch" id="wifi_switch_enable"
+                                   data-bind="checked: wifi_enable" value="1"/>
+                            <label for="wifi_switch_enable" data-trans="enable"></label>
+                        </div>
+                        <div class="col-xs-4">
+                            <input type="radio" name="wifi_switch" id="wifi_switch_disable"
+                                   data-bind="checked: wifi_enable" value="0"/>
+                            <label for="wifi_switch_disable" data-trans="disable"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row form-group" data-bind="visible: wifi_enable() == '1'">
+				<label class="col-xs-4 side-right" data-trans="band_steering"></label>
+				<div class="col-xs-6">
+					<div class="row">
+						<div class="col-xs-4">
+							<input type="radio" name="band_steering_switch" id="band_steering_switch_enable"
+								   data-bind="checked: band_steering_enable" value="1"/>
+							<label for="band_steering_switch_enable" data-trans="enable"></label>
+						</div>
+						<div class="col-xs-4">
+							<input type="radio" name="band_steering_switch" id="band_steering_switch_disable"
+								   data-bind="checked: band_steering_enable" value="0"/>
+							<label for="band_steering_switch_disable" data-trans="disable"></label>
+						</div>
+					</div>
+				</div>
+			</div>
+            <label class="side-right" data-trans="bandsteering_note" data-bind="visible: band_steering_enable() == '1'"></label>
+            
+            <div class="form-buttons">
+                <input id="wifi_switch_apply" type="submit" class="btn btn-primary" data-trans='apply'/>
+                <!--input id="wifi_switch_cancel" type="button" class="btn-1 " data-bind='click: function(){clear("switch");}' data-trans='cancel'/-->
+            </div>
+        </div>
+    </form>
+
+    <ul id="wifiNav" class="nav nav-tabs nav-justified margin-top-20 margin-bottom-20" role="tablist" data-bind="visible: isShowSSIDInfoDiv">
+        <li><a href="#wifi_main_chip1" data-trans="wifi_ssid1"></a></li>
+        <li data-bind="visible: hasWifiDoubleChip"><a href="#wifi_main_chip2" data-trans="wifi_ssid2"></a></li>
+		<li data-bind="visible: hasMultiSSID"><a href="#wifi_guest" data-trans="multi_ssid_2"></a></li>
+        <li class="active"><a href="#wps" data-trans="wps"></a></li>
+		<li><a href="#wifiChannel" data-trans="wifi_optimization"></a></li>
+    </ul>
+<div data-bind="visible:origin_main_ssid_enable == '1'">
+    <form id='wpsFormChip1' role="form" data-bind="visible: isShowSSIDInfoDiv && ssid_chip1_enable">
+        <div class="form-title">
+            <h2 data-trans="wps_ssid_24g"></h2>
+        </div>
+        <div class="content">
+
+        <div class="row form-group" data-bind="visible: hasMultiSSID">
+            <label class="col-xs-4 side-right" data-trans='ssid_title' for="multiSSID"></label>
+            <div class="col-xs-4">
+                <select id="multiSSID" class="valid form-control" data-bind="options: mulOption_Chip1, value: wpsSSID_Chip1, optionsValue: 'value', optionsText: 'text'">
+				</select>
+            </div>
+        </div>
+		<div class="row form-group">
+            <label class="col-xs-4 side-right" data-trans="wps"></label>
+            <div class="col-xs-6">
+                <div class="row">
+                    <div class="col-xs-4">
+                        <input type="radio" name="wpsMode" id="pinMode" data-bind="checked: wpsType_Chip1" value="PIN"/>
+                        <label for="pinMode" data-trans="wps_pin"></label>
+                    </div>
+                    <div class="col-xs-6">
+                        <input type="text" name="txtPin" id="txtPin" data-bind="value: wpsPin_Chip1, enable: wpsType_Chip1() == 'PIN', valueUpdate: 'keypress'" class="required margin-left-5  form-control" maxlength="9"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row form-group">
+            <label class="col-xs-4 side-right"></label>
+            <div class="col-xs-6">
+                <input type="radio" name="wpsMode" id="pbcMode" data-bind="checked: wpsType_Chip1" value="PBC"/>
+                <label for="pbcMode" data-trans="wps_pbc"></label>
+            </div>
+        </div>
+        <div class="form-buttons">
+            <input type="submit" data-bind="enable: wpsType_Chip1() != '', css:{disabled: wpsType_Chip1() == ''}" class="btn btn-primary" data-trans='apply'/>
+        </div>
+        <div class="form-note">
+            <div class="notes-title">&nbsp;</div>
+            <ul class="notes-content">
+                <li data-trans="apply_action_note"></li>
+                <li data-trans="wps_note_all"></li>
+                <li data-trans="wps_note_pin"></li>
+                <li data-trans="wps_note_pbc"></li>
+                <li data-trans="wps_note_wait"></li>
+            </ul>
+        </div>
+        </div>
+    </form>
+    <form id='wpsFormChip2' role="form" data-bind="visible: hasWifiDoubleChip && isShowSSIDInfoDiv && ssid_chip2_enable  && origin_band_steering_enable() == '0'">
+        <div class="form-title">
+            <h2 data-trans="wps_ssid_5g"></h2>
+        </div>
+        <div class="content">
+            <div class="row form-group" data-bind="visible: hasMultiSSID">
+                <label class="col-xs-4 side-right" data-trans='ssid_title_5g' for="multiSSID"></label>
+                <div class="col-xs-4">
+                    <select id="multiSSID_Chip2" class="valid form-control" data-bind="options: mulOption_Chip2, value: wpsSSID_Chip2, optionsValue: 'value', optionsText: 'text'">
+                    </select>
+                </div>
+            </div>
+            <div class="row form-group">
+                <label class="col-xs-4 side-right" data-trans="wps"></label>
+                <div class="col-xs-6">
+                    <div class="row">
+                        <div class="col-xs-4">
+                            <input type="radio" name="wpsMode" id="pinMode_Chip2" data-bind="checked: wpsType_Chip2" value="PIN"/>
+                            <label for="pinMode_Chip2" data-trans="wps_pin"></label>
+                        </div>
+                        <div class="col-xs-6">
+                            <input type="text" name="txtPin_Chip2" id="txtPin_Chip2" data-bind="value: wpsPin_Chip2, enable: wpsType_Chip2() == 'PIN', valueUpdate: 'keypress'" class="required margin-left-5  form-control" maxlength="9"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row form-group">
+                <label class="col-xs-4 side-right"></label>
+                <div class="col-xs-6">
+                    <input type="radio" name="wpsMode" id="pbcMode_Chip2" data-bind="checked: wpsType_Chip2" value="PBC"/>
+                    <label for="pbcMode_Chip2" data-trans="wps_pbc"></label>
+                </div>
+            </div>
+            <div class="form-buttons">
+                <input type="submit" data-bind="enable: wpsType_Chip2() != '', css:{disabled: wpsType_Chip2() == ''}" class="btn btn-primary" data-trans='apply'/>
+            </div>
+            <div class="form-note">
+                <div class="notes-title">&nbsp;</div>
+                <ul class="notes-content">
+                    <li data-trans="apply_action_note"></li>
+                    <li data-trans="wps_note_all"></li>
+                    <li data-trans="wps_note_pin"></li>
+                    <li data-trans="wps_note_pbc"></li>
+                    <li data-trans="wps_note_wait"></li>
+                </ul>
+            </div>
+        </div>
+    </form>
+	</div>
+</div>
+    </div>
+</div>
+</div>

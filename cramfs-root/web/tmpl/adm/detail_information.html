@@ -1,0 +1,153 @@
+<div id="innerContainer">
+	<div class="row header-row">
+		<div class="col-xs-1">
+			<a href="#others">
+				<img alt="" src="img/arrow-back.png?v=1713928932701">
+			</a>
+		</div>
+		<div class="col-xs-11">
+			<div class="form-title">
+				<h1 data-trans='infor_detail'></h1>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-xs-1 margin-top-15">
+		</div>
+		<div class="col-xs-11">
+
+			<div class="form-body">
+				<div class="content">
+					<div class="row form-group">
+						<label class="col-xs-6" data-trans="model_name"></label>
+						<label class="col-xs-6">MF286D</label>
+					</div>
+					<div class="row form-group">
+						<label class="col-xs-6" data-trans="manufacturer_name"></label>
+						<label class="col-xs-6">ZTE</label>
+					</div>					
+					<div class="row form-group">
+						<label class="col-xs-6" data-trans="software_version"></label>
+						<label class="col-xs-6" data-bind="text:sw_version"></label>
+					</div>
+					<div class="row form-group">
+						<label class="col-xs-6" data-trans="imei"></label>
+						<label class="col-xs-6" data-bind="text:imei"></label>
+					</div>
+					<div class="row form-group">
+						<label class="col-xs-6" data-trans="imsi"></label>
+						<label class="col-xs-6" data-bind="text:imsi"></label>
+					</div>
+					<div class="row form-group">
+						<label class="col-xs-6" data-trans="signal_strength_label"></label>
+						<label class="col-xs-6" data-bind="text:signal"></label>
+					</div>
+					<div class="row form-group">
+						<label class="col-xs-6" data-trans="cell_id"></label>
+						<label class="col-xs-6" data-bind="text:cellID"></label>
+					</div>
+					<div class="row form-group">
+						<label class="col-xs-6" data-trans="cell_id_hex"></label>
+						<label class="col-xs-6" data-bind="text:cellID_Hex"></label>
+					</div>
+					<div class="row form-group">
+						<label class="col-xs-6" data-trans="gateway"></label>
+						<label class="col-xs-6" data-bind="text:ipAddress"></label>
+					</div>
+
+					<div class="row form-group" data-bind="visible:showMacAddress">
+						<label class="col-xs-6" data-trans="mac_address"></label>
+						<label class="col-xs-6" data-bind="text:macAddress"></label>
+					</div>
+
+					<div class="row form-group" data-bind="visible:showIpv4WanIpAddr">
+						<label class="col-xs-6" data-trans="wan_ip_address"></label>
+						<label class="col-xs-6" data-bind="text:wanIpAddress"></label>
+					</div>
+
+					<div class="row form-group" data-bind="visible:showIpv6WanIpAddr">
+						<label class="col-xs-6" data-trans="ipv6_wan_ip_address"></label>
+						<label class="col-xs-6" data-bind="text:ipv6WanIpAddress"></label>
+					</div>	
+					<div class="row form-group">
+						<label class="col-xs-6" data-trans="lte_frequency"></label>
+						<label class="col-xs-6" data-bind="text:LTEFrequency" style="word-break:break-all;"></label>
+					</div>									
+					<div class="row form-group">
+						<label class="col-xs-6" data-trans="SINR"></label>
+						<label class="col-xs-6" data-bind="text:lteSinr"></label>
+					</div>
+					<div class="row form-group">
+						<label class="col-xs-6" data-trans="RSRQ"></label>
+						<label class="col-xs-6" data-bind="text:rsrq"></label>
+					</div>					
+					<div class="row hide">
+						<label class="col-xs-6" data-trans="uplink_ca_status"></label>
+						<label class="col-xs-6"  data-bind="text:uplink_ca_status"></label>						
+					</div>
+					<div data-bind='visible:show24GMainSsid'>
+						<div class="row form-group">
+							<label class="col-xs-6" data-trans="network_name_ssid1"></label>
+							<label class="col-xs-6" data-bind="text:ssid"></label>
+						</div>
+						<div class="row form-group">
+							<label class="col-xs-6" data-trans="wifi_chip1_theoretical_rate_title"></label>
+							<label class="col-xs-6" data-bind="text:wifi_chip1_theoretical_rate"></label>
+						</div>
+						<div class="row form-group">
+							<label class="col-xs-6" data-trans="wifi_chip1_bandwidth_title"></label>
+							<label class="col-xs-6" data-bind="text:wifi_chip1_bandwidth"></label>
+						</div>
+						<div data-bind='visible:show24GMultiSsid'>
+							<div class="row form-group">
+								<label class="col-xs-6" data-trans="network_name_ssid2"></label>
+								<label class="col-xs-6" data-bind="text:m_ssid"></label>
+							</div>
+							<div class="row form-group">
+								<label class="col-xs-6" data-trans="max_access_num_ssid1"></label>
+								<label class="col-xs-6" data-bind="text:max_access_num"></label>
+							</div>
+							<div class="row form-group">
+								<label class="col-xs-6" data-trans="max_access_num_ssid2"></label>
+								<label class="col-xs-6" data-bind="text:m_max_access_num"></label>
+							</div>
+						</div>
+					</div>
+					<div data-bind='visible:show5GMainSsid'>
+						<div class="row form-group">
+							<label class="col-xs-6" data-trans="network_name_ssid1_5g"></label>
+							<label class="col-xs-6" data-bind="text:ssid_5g"></label>
+						</div>
+						<div class="row form-group">
+							<label class="col-xs-6" data-trans="wifi_chip2_theoretical_rate_title"></label>
+							<label class="col-xs-6" data-bind="text:wifi_chip2_theoretical_rate"></label>
+						</div>
+						<div class="row form-group">
+							<label class="col-xs-6" data-trans="wifi_chip2_bandwidth_title"></label>
+							<label class="col-xs-6" data-bind="text:wifi_chip2_bandwidth"></label>
+						</div>
+						<div data-bind='visible:show5GMultiSsid'>
+							<div class="row form-group">
+								<label class="col-xs-6" data-trans="network_name_ssid2_5g"></label>
+								<label class="col-xs-6" data-bind="text:m_ssid_5g"></label>
+							</div>
+							<div class="row form-group">
+								<label class="col-xs-6" data-trans="max_access_num_ssid1_5g"></label>
+								<label class="col-xs-6" data-bind="text:max_access_num_5g"></label>
+							</div>	
+							<div class="row form-group">
+								<label class="col-xs-6" data-trans="max_access_num_ssid2_5g"></label>
+								<label class="col-xs-6" data-bind="text:m_max_access_num_5g"></label>
+							</div>
+						</div>
+					</div>
+					<div class="row form-group hide">
+						<label class="col-xs-6" data-trans="wifi_range"></label>
+						<label class="col-xs-6" data-bind="text:wifi_long_mode"></label>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>

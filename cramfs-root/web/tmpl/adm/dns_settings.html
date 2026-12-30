@@ -1,0 +1,76 @@
+<div id="innerContainer">
+    <div class="row header-row">
+        <div class="col-xs-1">
+            <a href="#others">
+                <img alt="" src="img/arrow-back.png?v=1713928932701">
+            </a>
+        </div>
+        <div class="col-xs-11">
+            <div class="form-title">
+                <h1 data-trans='dns_settings'></h1>
+            </div>
+        </div>
+    </div>
+	<div class="row">
+		<div class="col-xs-1 margin-top-15">
+		</div>
+		<div class="form-body col-xs-11">
+			<form id="frmDNS" role="form">
+				<div class="margin-top-20">        
+					<div class="content">
+						<div class="row form-group">
+							<label class="col-xs-3 side-right" data-trans="apn_dns_mode"></label>
+							<div class="col-xs-6">
+								<div class="row">
+									<div class="col-xs-4">
+										<input type="radio" name="dnsGrp" id="dnsAuto" data-bind="checked: dnsMode" value="auto"/>
+										<label for="dnsAuto" data-trans="auto"></label>
+									</div>
+									<div class="col-xs-4">
+										<input type="radio" name="dnsGrp" id="dnsManual" data-bind="checked: dnsMode" value="manual"/>
+										<label for="dnsManual" data-trans="manual_select"></label>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div data-bind="visible: dnsMode() == 'manual'">                
+							<div class="row form-group">
+								<label class="col-xs-3 side-right" for="apn_dns1_ipv4" data-trans="apn_dns1_ipv4"></label>
+								<div class="col-xs-6">
+									<input type="text" name="apn_dns1_ipv4" data-bind="value: dns1" id="apn_dns1_ipv4" class="required ipv4 form-control" maxlength="15"/>
+								</div>
+							</div>
+							<div class="row form-group">
+								<label class="col-xs-3 side-right" for="apn_dns2_ipv4" data-trans="apn_dns2_ipv4"></label>
+								<div class="col-xs-6">
+									<input type="text" name="apn_dns2_ipv4" data-bind="value: dns2" id="apn_dns2_ipv4" class="ipv4 form-control" maxlength="15"/>
+								</div>
+							</div>
+							<div class="row form-group">
+								<label class="col-xs-3 side-right" for="apn_dns1_ipv6" data-trans="apn_dns1_ipv6"></label>
+								<div class="col-xs-6">
+									<input type="text" name="apn_dns1_ipv6" id="apn_dns1_ipv6" data-bind="value: dns1V6" class="ipv6 form-control"/>
+								</div>
+							</div>
+							<div class="row form-group">
+								<label class="col-xs-3 side-right" for="apn_dns2_ipv6" data-trans="apn_dns2_ipv6"></label>
+								<div class="col-xs-6">
+									<input type="text" name="apn_dns2_ipv6" id="apn_dns2_ipv6" data-bind="value: dns2V6" class="ipv6 form-control"/>
+								</div>
+							</div>
+					   </div>
+					</div>
+				</div>
+				<div class="form-buttons">
+					<input type="submit" class="btn btn-primary" data-trans="apply"/>		
+				</div>
+				<div class="form-note">
+					<div class="notes-title">&nbsp;</div>
+					<ul class="notes-content">
+						<li data-trans="apn_note_dns_mode"></li>			
+					</ul>
+				</div>   
+			</form>
+		</div>
+	</div>
+</div>

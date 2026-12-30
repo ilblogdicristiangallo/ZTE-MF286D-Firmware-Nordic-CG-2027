@@ -1,0 +1,159 @@
+<div id="innerContainer">
+    <div class="row header-row">
+        <div class="col-xs-1">
+            <a href="#home">
+                <img alt="" src="img/arrow-back.png?v=1713928932701">
+            </a>
+        </div>
+        <div class="col-xs-11">
+            <div class="form-title form-title-multi">
+                <h1 data-trans='station_info'></h1>
+                <p data-trans="station_info_sub_title"></p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-1 margin-top-15">
+        </div>
+        <div class="col-xs-11" style="margin-left:-30px;">
+
+<div class="form-body" id="station_info_div">
+    <div class="row meun-nav-h3g">
+        <!--a href="#wifi_main_nav">
+            <img alt="" src="img/connected_devices.png?v=1713928932701">
+        </a-->
+    </div>
+    <div class="content ko-grid-container">
+        <div id="wireless_div">
+            <h2 data-trans="wireless_access_device"></h2>
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th width="34" data-trans="station_number"></th>
+                        <th style="min-width:120px" data-trans="host_name"></th>
+                        <th width="36"></th>
+                        <th width="200" data-trans="mac_address"></th>
+                        <th width="150" data-trans="ip_address"></th>
+                        <th width="150" data-trans="address_type"></th>
+						<th width="150" data-trans="24G5G_type"></th>						
+		                <th width="220" data-trans="ip_bind"></th>
+                        <th width="80" data-trans="pc_action" data-bind="visible: supportBlock"></th>
+                    </tr>
+                </thead>
+                <tbody data-bind="foreach:deviceInfo">
+                    <tr data-bind="css: {odd: $index() % 2 == 0, even: $index() % 2 != 0}">
+                        <td data-bind="text: $index()+1"></td>
+                        <td>
+                            <span data-bind="text: hostName, attr: {id: 'hostname_txt_'+idx}" style="overflow-wrap:break-word;"></span>
+                            <input type="text" data-bind="attr: {id: 'hostname_input_'+idx}" maxlength="32" class="form-control" style="display: none;">
+                        </td>
+                        <td>
+                            <a data-bind="click: $root.editHostNameHandler, attr: {id: 'edit_btn_'+idx}" class="cursorhand"><img src="./img/edit.png?v=1713928932701" height="25"></a>
+                            <a data-bind="click: $root.saveHostNameHandler, attr: {id: 'save_btn_'+idx}" class="cursorhand" style="display: none;"><img src="./img/save.png?v=1713928932701" height="25"></a>
+                            <a data-bind="click: $root.cancelEditHostNameHandler, attr: {id: 'cancel_btn_'+idx}" class="cursorhand" style="display: none;"><img src="./img/cancel.png?v=1713928932701" height="25"></a>
+                        </td>
+                        <td data-bind="text: macAddress"></td>
+                        <td data-bind="text: ipAddress"></td>
+                        <td data-bind="visible: isUserSet">
+                            <span data-trans="user_setting"></span>
+                        </td>
+                        <td data-bind="visible: !isUserSet">
+                            <span data-bind="text: addressType"></span>                           
+                        </td>
+						<td>
+                            <span data-bind="text: (ssid_index=='0'||ssid_index=='1')?'2.4G':'5G'"></span>                           
+                        </td>
+			            <td>
+                            <input style="display: none" type="button" data-trans="binding_ip" href="#bind_static_addr" class="btn btn-primary btn-sm" data-bind="visible: !isUserSet && addr_type=='2', attr: {id: 'bindIP_text_'+idx}, click: $root.bindingIpHandler"></a>
+                            <a style="display: none" data-trans="cancel_binding_ip" class="btn btn-primary btn-sm" data-bind="visible: !isUserSet && addr_type=='1', attr: {id: 'cancelBind_text_'+idx}, click: $root.cancelBindIpHandler"></a>
+                        </td>                        
+                        <td data-bind="visible: $root.supportBlock"><a class="btn btn-primary btn-sm" data-trans="block" data-bind="visible: !inBlackGroup, click: $root.wirelessBlockHandler"></a></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p data-bind="visible: deviceInfo().length == 0" data-trans="no_data"></p>
+        </div>
+
+        <div id="cable_div" data-bind="visible: showCableDiv">
+            <h2 data-trans="cable_access_device"></h2>
+            <table class="table table-striped table-hover">
+                <thead>
+                <tr>
+                    <th width="34" data-trans="station_number"></th>
+                    <th data-trans="host_name"></th>
+                    <th width="36"></th>
+                    <th width="200" data-trans="mac_address"></th>
+                    <th width="150" data-trans="ip_address"></th>
+                    <th width="150" data-trans="address_type"></th>
+		            <th width="220" data-trans="ip_bind"></th>
+                </tr>
+                </thead>
+                <tbody data-bind="foreach:cableDeviceInfo">
+                    <tr data-bind="css: {odd: $index() % 2 == 0, even: $index() % 2 != 0}">
+                        <td data-bind="text: $index()+1"></td>
+                        <td>
+                            <span data-bind="text: hostName, attr: {id: 'hostname_txt_'+idx}"></span>
+                            <input type="text" data-bind="attr: {id: 'hostname_input_'+idx}" maxlength="32" class="form-control" style="display: none;width:100px">
+                        </td>
+                        <td>
+                            <a data-bind="click: $root.editHostNameHandler, attr: {id: 'edit_btn_'+idx}" class="cursorhand"><img src="./img/edit.png?v=1713928932701" height="25"></a>
+                            <a data-bind="click: $root.saveHostNameHandler, attr: {id: 'save_btn_'+idx}" class="cursorhand" style="display: none;"><img src="./img/save.png?v=1713928932701" height="25"></a>
+                            <a data-bind="click: $root.cancelEditHostNameHandler, attr: {id: 'cancel_btn_'+idx}" class="cursorhand" style="display: none;"><img src="./img/cancel.png?v=1713928932701" height="25"></a>
+                        </td>
+                        <td data-bind="text: macAddress"></td>
+                        <td data-bind="text: ipAddress"></td>
+                        <td data-bind="visible: isUserSet">
+                            <span data-trans="user_setting"></span>
+                        </td>
+                        <td data-bind="visible:!isUserSet">
+                            <span data-bind="text: addressType"></span>                            
+                        </td>
+                        <td>
+                            <a style="display: none" data-trans="binding_ip" href="#bind_static_addr" class="btn btn-primary btn-sm" data-bind="visible: !isUserSet && addr_type=='2',  attr: {id: 'bindIP_text_'+idx}, click: $root.bindingIpHandler"></a>
+                            <a style="display: none" data-trans="cancel_binding_ip" class="btn btn-primary btn-sm" data-bind="visible: !isUserSet && addr_type=='1',  attr: {id: 'cancelBind_text_'+idx}, click: $root.cancelBindIpHandler"></a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p data-bind="visible: cableDeviceInfo().length == 0" data-trans="no_data"></p>
+        </div>
+
+        <div id="black_div" data-bind="visible: supportBlock">
+            <h2 data-trans="black_list"></h2>
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th width="34" data-trans="station_number"></th>
+                        <th data-trans="host_name"></th>
+                        <th width="36"></th>
+                        <th width="200" data-trans="mac_address"></th>
+                        <th width="150" data-trans="pc_action"></th>
+                    </tr>
+                </thead>
+                <tbody data-bind="foreach:blackDevices">
+                    <tr data-bind="css: {odd: $index() % 2 == 0, even: $index() % 2 != 0}">
+                        <td data-bind="text: $index()+1"></td>
+                        <td>
+                            <span data-bind="text: hostName, attr: {id: 'hostname_txt_'+idx}"></span>
+                            <input type="text" data-bind="attr: {id: 'hostname_input_'+idx}" maxlength="32" class="form-control" style="display: none;">
+                        </td>
+                        <td>
+                            <a data-bind="click: $root.editHostNameHandler, attr: {id: 'edit_btn_'+idx}" class="cursorhand"><img src="./img/edit.png?v=1713928932701" height="25"></a>
+                            <a data-bind="click: $root.saveHostNameHandler, attr: {id: 'save_btn_'+idx}" class="cursorhand" style="display: none;"><img src="./img/save.png?v=1713928932701" height="25"></a>
+                            <a data-bind="click: $root.cancelEditHostNameHandler, attr: {id: 'cancel_btn_'+idx}" class="cursorhand" style="display: none;"><img src="./img/cancel.png?v=1713928932701" height="25"></a>
+                        </td>
+                        <td data-bind="text: macAddress"></td>
+                        <td><a class="btn btn-primary btn-sm" data-trans="pc_remove" data-bind="click: $root.blacklistRemoveHandler"></a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div data-bind="visible: showPCLink">
+            <span data-trans="station_info_desc"></span> <a href="#parental_control" data-trans="parental_control"></a>
+        </div>
+    </div>
+</div>
+    </div>
+</div>
+</div>

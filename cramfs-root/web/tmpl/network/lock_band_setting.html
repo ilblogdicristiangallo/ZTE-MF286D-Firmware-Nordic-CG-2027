@@ -1,0 +1,153 @@
+<div id="innerContainer">
+    <div class="row header-row">
+        <div class="col-xs-1">
+            <a href="#internet_setting">
+                <img alt="" src="img/arrow-back.png?v=1713928932701">
+            </a>
+        </div>
+        <div class="col-xs-11">
+            <div class="form-title">
+                <h1 data-trans='lock_setting'></h1>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-1 margin-top-15">
+        </div>
+        <div class="col-xs-11">
+            <div class="form-body margin-top-20">
+                <div class="row meun-nav-new">
+                    <a href="#internet_setting">
+                        <img alt="" src="img/setting.png?v=1713928932701">
+                    </a>
+                </div>
+				<form>
+					<div class="form-body">
+						<div class="content"> 
+							<div class="row-fluid">
+								<label class="col-xs-4 side-right" data-trans="lock_band_lte"></label>
+								<div id="ltediv" class="col-xs-4">
+									<div class="span3">
+										<p id="lteBand1Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': lteBand1Enable()=='0x1'}, click: setLteBand1Enable" manualControl="true">
+											<input type="checkbox" id="lteBand1Enable" value="0x1" data-bind="checked:lteBand1Enable()=='0x1'"/>
+										</p>
+										<label for="lteBand1Enable" data-trans="lte_band_1" class="update_inline floatleft lineheight25"></label>
+									</div>
+									<div class="span3">
+										<p id="lteBand3Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': lteBand3Enable()=='0x4'}, click: setLteBand3Enable" manualControl="true">
+											<input type="checkbox" id="lteBand3Enable" value="0x4" data-bind="checked:lteBand3Enable()=='0x4'"/>
+										</p>
+										<label for="lteBand3Enable" data-trans="lte_band_3" class="update_inline floatleft lineheight25"></label>
+									</div>
+									<div class="span3">
+										<p id="lteBand7Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': lteBand7Enable()=='0x40'}, click: setLteBand7Enable" manualControl="true">
+											<input type="checkbox" id="lteBand7Enable" value="0x40" data-bind="checked:lteBand7Enable()=='0x40'"/>
+										</p>
+										<label for="lteBand7Enable" data-trans="lte_band_7" class="update_inline floatleft lineheight25"></label>
+									</div>
+									<div class="span3">
+										<p id="lteBand8Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': lteBand8Enable()=='0x80'}, click: setLteBand8Enable" manualControl="true">
+											<input type="checkbox" id="lteBand8Enable" value="0x80" data-bind="checked:lteBand8Enable()=='0x80'"/>
+										</p>
+										<label for="lteBand8Enable" data-trans="lte_band_8" class="update_inline floatleft lineheight25"></label>
+									</div>
+									<div class="span3">
+										<p id="lteBand20Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': lteBand20Enable()=='0x80000'}, click: setLteBand20Enable" manualControl="true">
+											<input type="checkbox" id="lteBand20Enable" value="0x80000" data-bind="checked:lteBand20Enable()=='0x80000'"/>
+										</p>
+										<label for="lteBand20Enable" data-trans="lte_band_20" class="update_inline floatleft lineheight25"></label>
+									</div>
+									<div class="span3">
+										<p id="lteBand28Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': lteBand28Enable()=='0x8000000'}, click: setLteBand28Enable" manualControl="true">
+											<input type="checkbox" id="lteBand28Enable" value="0x8000000" data-bind="checked:lteBand28Enable()=='0x8000000'"/>
+										</p>
+										<label for="lteBand28Enable" data-trans="lte_band_28" class="update_inline floatleft lineheight25"></label>
+									</div>
+									<div class="span3">
+										<p id="lteBand38Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': lteBand38Enable()=='0x2000000000'}, click: setLteBand38Enable" manualControl="true">
+											<input type="checkbox" id="lteBand38Enable" value="0x2000000000" data-bind="checked:lteBand38Enable()=='0x2000000000'"/>
+										</p>
+										<label for="lteBand38Enable" data-trans="lte_band_38" class="update_inline floatleft lineheight25"></label>
+									</div>
+        <div class="span3">
+										<p id="lteBand32Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': lteBand32Enable()=='0x80000000'}, click: setLteBand32Enable" manualControl="true">
+											<input type="checkbox" id="lteBand32Enable" value="0x80000000" data-bind="checked:lteBand32Enable()=='0x80000000'"/>
+										</p>
+										<label for="lteBand32Enable" data-trans="lte_band_32" class="update_inline floatleft lineheight25"></label>
+									</div>
+								</div>
+							</div>
+							<div class="row-fluid hide">
+								<label class="span2" data-trans="WCDMA"></label>
+								<div class="span10">
+									<div class="span4">
+										<p id="wcdmaBand2100Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': wcdmaBand2100Enable()=='0x400000'}, click: setWcdmaBand2100Enable" manualControl="true">
+											<input type="checkbox" id="wcdmaBand2100Enable" value="0x400000" data-bind="checked:wcdmaBand2100Enable()=='0x400000'"/>
+										</p>
+										<label for="wcdmaBand2100Enable" data-trans="WCDMA_band_2100" class="update_inline floatleft lineheight25"></label>
+									</div>
+									<div class="span3">
+										<p id="wcdmaBand900Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': wcdmaBand900Enable()=='0x2000000000000'}, click: setWcdmaBand900Enable" manualControl="true">
+											<input type="checkbox" id="wcdmaBand900Enable" value="0x2000000000000" data-bind="checked:wcdmaBand900Enable()=='0x2000000000000'"/>
+										</p>
+										<label for="wcdmaBand900Enable" data-trans="WCDMA_band_900" class="update_inline floatleft lineheight25"></label>
+									</div>
+								</div>
+							</div>
+							
+							<div class="row-fluid hide">
+								<label class="span2" data-trans="GSM"></label>
+								<div class="span10">
+									<div class="span3">
+										<p id="gsmBand1800Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': gsmBand1800Enable()=='0x80'}, click: setGsmBand1800Enable" manualControl="true">
+											<input type="checkbox" id="gsmBand1800Enable" value="0x80" data-bind="checked:gsmBand1800Enable()=='0x80'"/>
+										</p>
+										<label for="gsmBand1800Enable" data-trans="GSM_band_1800" class="update_inline floatleft lineheight25"></label>
+									</div>
+									<div class="span3">
+										<p id="gsmBand900Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': gsmBand900Enable()=='0x100300'}, click: setGsmBand900Enable" manualControl="true">
+											<input type="checkbox" id="gsmBand900Enable" value="0x100300" data-bind="checked:gsmBand900Enable()=='0x100300'"/>
+										</p>
+										<label for="gsmBand900Enable" data-trans="GSM_band_900" class="update_inline floatleft lineheight25"></label>
+									</div>
+									<div class="span3">
+										<p id="gsmBand1900Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': gsmBand1900Enable()=='0x200000'}, click: setGsmBand1900Enable" manualControl="true">
+											<input type="checkbox" id="gsmBand1900Enable" value="0x200000" data-bind="checked:gsmBand1900Enable()=='0x200000'"/>
+										</p>
+										<label for="gsmBand1900Enable" data-trans="GSM_band_1900" class="update_inline floatleft lineheight25"></label>
+									</div>
+									<div class="span3">
+										<p id="gsmBand850Btn" class="checkbox floatleft margintop5 checkboxToggle" data-bind="css:{'checkbox_selected': gsmBand850Enable()=='0x80000'}, click: setGsmBand850Enable" manualControl="true">
+											<input type="checkbox" id="gsmBand850Enable" value="0x80000" data-bind="checked:gsmBand850Enable()=='0x80000'"/>
+										</p>
+										<label for="gsmBand850Enable" data-trans="GSM_band_850" class="update_inline floatleft lineheight25"></label>
+									</div>
+								</div>
+							</div>
+							
+						</div>
+						<div class="form-buttons">
+							<input type="button" class="btn btn-primary" data-bind='click: save' data-trans="apply"/>
+						</div>
+						<div class="hide">
+							<label class="colorRed" data-trans='connected_cannot_modify'></label>
+						</div>
+						<div class="row-fluid">
+							<label class="colorRed" data-trans="band_lock_note"> </label>
+						</div>
+						<div class="form-note">
+							<div class="notes-title">&nbsp;</div>
+							<ul class="notes-content">
+								<li data-trans="apply_action_note"></li>
+								<!-- <li data-trans="lock_note"></li> -->
+								<li data-trans="lock_note_4Glock_spc1" data-bind="visible:language() =='fi' || language() =='en'"></li>
+								<li data-trans="lock_note_4Glock_b3" data-bind="visible:language() =='fi' || language() =='en'"></li>
+								<li data-trans="lock_note_4Glock_spc2" data-bind="visible:language() =='fi' || language() =='en'"></li>
+							</ul>
+						</div>
+					</div>
+				</form>
+            </div>
+        </div>
+    </div>
+</div>

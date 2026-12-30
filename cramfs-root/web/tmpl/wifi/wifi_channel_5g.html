@@ -1,0 +1,280 @@
+<div id="innerContainer">
+<div class="row header-row">
+    <div class="col-xs-1">
+        <a href="#home">
+            <img alt="" src="img/arrow-back.png?v=1713928932701">
+        </a>
+    </div>
+    <div class="col-xs-11">
+        <div class="form-title form-title-multi">
+            <h1 data-trans='wifi_wireless_settings'></h1>
+            <p data-trans="wifi_main_sub_title"></p>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-1 margin-top-15">
+    </div>
+    <div class="col-xs-11">
+
+<div class="form-body margin-top-20">
+    <div class="row meun-nav-new">
+        <a href="#home">
+            <img alt="" src="img/Wi-Fi_nav.png?v=1713928932701">
+        </a>
+    </div>
+
+    <form id="frmWifiSwitch" role="form">
+        <div class="content margin-top-20">
+            <div class="row form-group" data-bind="visible: hasWifiSwitch">
+                <label class="col-xs-4 side-right" data-trans="wifi_switch"></label>
+                <div class="col-xs-6">
+                    <div class="row">
+                        <div class="col-xs-4">
+                            <input type="radio" name="wifi_switch" id="wifi_switch_enable"
+                                   data-bind="checked: wifi_enable" value="1"/>
+                            <label for="wifi_switch_enable" data-trans="enable"></label>
+                        </div>
+                        <div class="col-xs-4">
+                            <input type="radio" name="wifi_switch" id="wifi_switch_disable"
+                                   data-bind="checked: wifi_enable" value="0"/>
+                            <label for="wifi_switch_disable" data-trans="disable"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row form-group" data-bind="visible: wifi_enable() == '1'">
+				<label class="col-xs-4 side-right" data-trans="band_steering"></label>
+				<div class="col-xs-6">
+					<div class="row">
+						<div class="col-xs-4">
+							<input type="radio" name="band_steering_switch" id="band_steering_switch_enable"
+								   data-bind="checked: band_steering_enable" value="1"/>
+							<label for="band_steering_switch_enable" data-trans="enable"></label>
+						</div>
+						<div class="col-xs-4">
+							<input type="radio" name="band_steering_switch" id="band_steering_switch_disable"
+								   data-bind="checked: band_steering_enable" value="0"/>
+							<label for="band_steering_switch_disable" data-trans="disable"></label>
+						</div>
+					</div>
+				</div>
+			</div>           
+            <label class="side-right" data-trans="bandsteering_note" data-bind="visible: band_steering_enable() == '1'"></label>            
+            <div class="form-buttons">
+                <input id="wifi_switch_apply" type="submit" class="btn btn-primary" data-trans='apply'/>
+                <!--input id="wifi_switch_cancel" type="button" class="btn-1 " data-bind='click: function(){clear("switch");}' data-trans='cancel'/-->
+            </div>
+        </div>
+    </form>
+
+
+    <ul id="wifiNav" class="nav nav-tabs nav-justified margin-top-20 margin-bottom-20" role="tablist" data-bind="visible: isShowSSIDInfoDiv">
+        <li><a href="#wifi_main_chip1" data-trans="wifi_ssid1"></a></li>
+        <li data-bind="visible: hasWifiDoubleChip"><a href="#wifi_main_chip2" data-trans="wifi_ssid2"></a></li>
+		<li data-bind="visible: hasMultiSSID"><a href="#wifi_guest" data-trans="multi_ssid_2"></a></li>
+        <li><a href="#wps" data-trans="wps"></a></li>
+        <li class="active"><a href="#wifiChannel" data-trans="wifi_optimization"></a></li>
+    </ul>
+
+        <div class="form-body" data-bind="visible:origin_main_ssid_enable != '0'">
+            <div class="form-title">
+                <h3 data-trans="opti_setting_switch"></h3>
+            </div>
+            <form id="frmWifiEacs" novalidate="novalidate" autocomplete="off" class="hide">
+                <div class="content">
+                    <div class="row form-group">
+                        <label data-trans="auto_opti_switch" class="col-xs-3 side-right"></label>
+                        <div class="col-xs-6">
+                            <div class="row">
+                                <div class="col-xs-4">
+                                    <input type="radio" value="1" data-bind="checked: eacsEnable" id="autoOptiEnable" name="autoOptiEnable">
+                                    <label data-trans="enable" for="autoOptiEnable"></label>
+                                </div>
+                                <div class="col-xs-4">
+                                    <input type="radio" value="0" data-bind="checked: eacsEnable" id="autoOptiDisable" name="autoOptiDisable">
+                                    <label data-trans="disable" for="autoOptiDisable"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-3">
+                            <input type="submit" data-trans="apply" class="btn btn-primary" value="Apply">
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <form id="frmWifiDFS" novalidate="novalidate" autocomplete="off" data-bind="visible:origin_main_ssid_enable == '1'">
+                <div class="content">
+                    <div class="row form-group">
+                        <label data-trans="dfs_switch" class="col-xs-3 side-right"></label>
+                        <div class="col-xs-6">
+                            <div class="row">
+                                <div class="col-xs-4">
+                                    <input type="radio" value="1" data-bind="checked: wifiDfsEnable" id="dfsEnable" name="dfsEnable">
+                                    <label data-trans="enable" for="dfsEnable"></label>
+                                </div>
+                                <div class="col-xs-4">
+                                    <input type="radio" value="0" data-bind="checked: wifiDfsEnable" id="dfsDisable" name="dfsDisable">
+                                    <label data-trans="disable" for="dfsDisable"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-3">
+                            <input type="submit" data-trans="apply" class="btn btn-primary" value="Apply">
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div class="form-information" data-bind="visible:curChannel50g() != '0' && curChannel24g() != '0'">
+                <p class="bg-info" data-trans="wifi_opti_auto_disable"></p>
+            </div>
+            <div class="form-note">
+                <div class="notes-title">&nbsp;</div>
+                <ul class="notes-content">
+                    <li data-trans="apply_action_note"></li>
+                    <!--li data-trans="auto_opti_note"></li-->
+                    <li data-trans="dfs_switch_note"></li>
+                </ul>
+            </div>
+        </div>
+    <div data-bind="visible:origin_main_ssid_enable == '0' && origin_band_steering_enable() == '0'" data-trans="wif_5G_disabled">
+    </div>
+    <div data-bind="visible:origin_band_steering_enable() == '1'" data-trans="origin_band_steering_enable">
+    </div>
+    <div data-bind="visible:origin_main_ssid_enable == '1'&& origin_band_steering_enable() == '0'">
+    <div class="form-title">
+        <h3 class="form-title" data-trans='5GHz'></h3>
+    </div>
+
+    <div class="content">
+    <div class="accordion-heading" style="height: 54px">
+        <div class="row">
+            <div class="col-xs-3">
+
+                    <div>
+                        <span style="background-color: #D8ED82;" class="colorValueSpan"></span>
+                        <label data-trans="no_interference">No Interference</label>
+                    </div>
+                    <div>
+                        <span style="background-color: #FFE066;" class="colorValueSpan"></span>
+                        <label data-trans="mild_interference">Mild Interference</label>
+                    </div>
+
+            </div>
+            <div class="col-xs-3">
+
+                    <div>
+                        <span style="background-color: #FC972B;" class="colorValueSpan"></span>
+                        <label data-trans="mod_interference">Moderate Interference</label>
+                    </div>
+                    <div>
+                        <span style="background-color: #FC572B;" class="colorValueSpan"></span>
+                        <label data-trans="ser_interference">Serious Interference</label>
+                    </div>
+
+            </div>
+            <div class="col-xs-6">
+
+                <div class="form-buttons" style="margin-top: 15px; margin-right: 0px;">
+                    <input type="button" data-trans="scan_wifi_channel" class="btn btn-primary" value="Apply" data-bind="click: ScanChannelHandler">
+                    <input type="button" data-trans="wifi_optimization" class="btn btn-primary" value="Apply" data-bind="click: WiFiOptiHandler,enable: canOptimize, css:{disabled: !canOptimize}">
+                </div>
+
+            </div>
+        </div>
+    </div>
+        <div id="accordion2" class="row accordion">
+            <table class="table table-striped table-hover">
+                <tbody data-bind="foreach:wifi5gChannelList">
+                <tr>
+                    <td>
+                        <div class="accordion-group">
+                            <div class="accordion-heading" style="height: 46px">
+                                <table class="table table-bordered table-striped margin-bottom-0">
+                                    <tbody>
+                                    <tr>
+                                        <td style="width: 15%">
+                                            <a data-bind="attr: {href: openApInfoHash},visible:notDfsChannel" data-parent="#accordion2" data-toggle="collapse" class="accordion-toggle">
+                                                <label data-trans="channel"></label>
+                                                <span data-bind="text: channel"></span>
+                                            </a>
+                                            <a data-bind="attr: {href: openApInfoHash},visible:!notDfsChannel" data-parent="#accordion2" data-toggle="collapse" class="accordion-toggle">
+                                                <label data-trans="DFS"></label>
+												<label data-trans="channel"></label>
+                                                <span data-bind="text: channel"></span>
+                                            </a>
+                                        </td>
+                                        <td style="text-align: center">
+                                            <a data-bind="attr: {href: openApInfoHash},css: {'wifi-opti-no-color': cleanLevel == 1, 'wifi-opti-mil-color': cleanLevel == 2, 'wifi-opti-mod-color': cleanLevel == 3, 'wifi-opti-ser-color': cleanLevel == 4}" data-parent="#accordion2" data-toggle="collapse" class="accordion-toggle">
+                                                <span data-bind="text: selfChannel"></span>
+                                            </a>
+                                        </td>
+                                        <td style="width: 15%;padding: 8px 15px;text-align: center" data-bind="text:apNum">
+
+                                        </td>
+                                        <td style="width: 10%;padding: 6px 15px 10px 15px;text-align: center">
+                                            <a class="btn btn-primary btn-sm" data-trans="select" data-bind="css: {'btn-primary': $root.curChannel50g() == 0,'btn-primary-gray': $root.curChannel50g() != 0},click: $root.selectChannel50gHandler"></a>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="accordion-body collapse" data-bind="attr: {id: 'collapse_'+idx}" style="height: 0px;">
+                                <div class="accordion-inner">
+                                    <table class="table table-bordered table-striped margin-bottom-0">
+                                        <thead>
+                                        <tr>
+                                            <th data-trans="SSID" style="width:35%;text-align: center"></th>
+                                            <th data-trans="mac_address" style="width: 35%;text-align: center"></th>
+                                            <th data-trans="RSSI" style="text-align: center"></th>
+                                        </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:ssidList">
+                                        <tr>
+                                            <td style="text-align: center" data-bind="text:ssid"></td>
+                                            <td style="text-align: center" data-bind="text:macAddress"></td>
+                                            <td style="text-align: center" data-bind="text:rssi"></td>
+                                        </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </div>
+        <div class="row">
+            <div style="float: left;font-size:18px" class="line-height-40 margin-left-15" >
+                <a data-trans="24g_wifi_Opti" href="#wifiChannel">
+
+                </a>
+            </div>
+        </div>
+        <div class="form-note" data-bind="visible:origin_main_ssid_enable=='1'">
+            <div class="notes-title">&nbsp;</div>
+            <ul class="notes-content">
+                <li data-trans="wifi_opti_note_interference_tips"></li>
+                <li class="no-style">
+                    <ul>
+                        <li data-trans="wifi_opti_note_no_interference"></li>
+                        <li data-trans="wifi_opti_note_mild_interference"></li>
+                        <li data-trans="wifi_opti_note_mod_interference"></li>
+                        <li data-trans="wifi_opti_note_ser_interference"></li>
+                    </ul>
+                </li>
+                <li data-trans="wifi_opti_note_scan_channel"></li>
+                <li data-trans="wifi_opti_note_set_channel"></li>
+                <li data-trans="wifi_opti_note_channel_list"></li>
+                <li data-trans="dfs_channel_note"></li>
+            </ul>
+        </div>
+    </div>
+</div>
+    </div>
+</div>
+    </div>

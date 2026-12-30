@@ -1,0 +1,159 @@
+<div id="innerContainer">
+    <div class="row header-row">
+        <div class="col-xs-1">
+            <a href="#sleep_protection_mode">
+                <img alt="" src="img/arrow-back.png?v=1713928932701">
+            </a>
+        </div>
+        <div class="col-xs-11">
+            <div class="form-title form-title-multi">
+                <h1 data-trans='fota_title'></h1>
+                <p data-trans="fota_title_note"></p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-1 margin-top-15">
+        </div>
+        <div class="col-xs-11">
+
+<ul class="nav nav-tabs nav-justified" role="tablist"><li><a href="#sleep_protection_mode" data-trans="sleep_protection_mode"></a></li><li><a href="#router_setting" data-trans="router_setting"></a></li><li><a href="#firewall" data-trans="firewall"></a></li><li class="active"><a href="#ota_update" data-trans="update_settings"></a></li><li><a href="#others" data-trans="others"></a></li></ul>
+<p data-trans="fota_update_note"></p><p data-trans="fota_update_note2"></p>
+    <div class="form-body margin-top-20">
+        
+            <div class="content">
+                <form id="frmOTAUpdate" role="form">
+                    <h3 class="form-title" data-trans="ota_update_setting"></h3>
+                    <div class="row">
+                        <label class="col-xs-4 side-right" data-trans="ota_auto_update_switch"></label>
+
+                        <div class="col-xs-8">
+                            <div class="row form-group">
+                                <div class="col-xs-3">
+                                    <input type="radio" name="updateMode" id="auto_update_enable"
+                                        data-bind="checked: updateMode" value="1"/>
+                                    <label for="auto_update_enable" data-trans="ota_enable"></label>
+                                </div>
+                                <div class="col-xs-3" style="white-space:nowrap;">
+                                    <input type="radio" name="updateMode" id="auto_update_disable"
+                                        data-bind="checked: updateMode" value="0"/>
+                                    <label for="auto_update_disable" data-trans="ota_disable"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row form-group" style="display:none">
+                        <label class="col-xs-4 side-right" data-trans="ota_update_interval_day" for="selInterValDay"></label>
+
+                        <div class="col-xs-3">
+                            <select id="selInterValDay" name="selInterValDay" data-bind="value: updateIntervalDay" class="form-control">
+                                <option value="7" data-trans="ota_update_7_day"></option>
+                                <!--option value="15" data-trans="ota_update_15_day"></option>
+                                <option value="30" data-trans="ota_update_30_day"></option-->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row form-group hide">
+                        <div class="col-xs-12 padding-top-10"  style="padding-left: 0">
+                            <div class="col-xs-1">
+                                <p class="checkbox" data-bind="css:{'checkbox_selected': allowRoamingUpdate()=='1'}, click: clickAllowRoamingUpdate"
+                                manualControl="true">
+                                    <input type="checkbox" id="chkUpdateRoamPermission" name="chkUpdateRoamPermission" value="1"
+                                        data-bind="checked:allowRoamingUpdate()=='1'"/>
+                                </p>
+                            </div>
+                            <div class="col-xs-11"  style="padding-left: 0;margin-left: -20px;">
+                                <label data-trans="ota_update_roaming_remind" class="update_inline floatleft"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <input id="btnApply" type="submit" class="btn btn-primary" data-trans="apply"/>
+                    </div>
+            </form>
+            
+            <div id="signal_router_check_version" data-bind="visible:meshNetworkStatus() != '1'" class="margin-top-250">
+                <div class="row">
+                    <div class="col-xs-3"></div>
+                    <div class="col-xs-5 align-center">
+                        <span data-trans="ota_last_update_check"></span>
+                        <span data-bind="text: lastCheckTime"></span>
+                    </div>
+                </div>
+				<!--div class="row">
+                        <div class="col-xs-3">                            
+                        </div>
+						<div class="col-xs-5">
+							<span data-trans="ota_release_note"></span>
+                            <span data-bind="html: newVersionReleaseNotes"></span>
+                        </div>
+				</div-->
+                <div class="row">
+                    <div class="col-xs-3"></div>
+                    <div class="col-xs-5 align-center">
+                        <input id="btnCheckNewVersion" type="button" class="btn btn-primary margin-right-20" data-bind="attr:{'data-trans':OTAStatus()?'ota_title':'ota_check_new_version'},click:checkNewVersion" data-trans="ota_check_new_version"
+                               data-bind="" style="width: 100%;"/>
+                    </div>
+                </div>
+                <div class="form-note">
+                    <div class="notes-title">&nbsp;</div>
+                    <ul class="notes-content">
+                        <li data-trans="apply_action_note"></li>
+                        <li data-trans="ota_update_autocheck_note_msm"></li>
+                        <li data-trans="ota_update_autocheck_note"></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="mesh_device_version_info" data-bind="visible:meshNetworkStatus() == '1'">
+                <table class="table table-striped table-hover">
+                    <thead>
+                    <tr>
+                        <th width="5%" data-trans="device"></th>
+                        <th width="10%" data-trans="dlna_device_name"></th>
+                        <th width="15%" data-trans="mac_address"></th>
+                        <th width="25%" data-trans="update_current_version"></th>
+                        <th width="25%" data-trans="update_new_version"></th>
+                        <!-- <th width="15%" data-trans="net_status"></th>                    -->
+                        <th width="20%" data-trans="pc_action"></th>
+                    </tr>
+                    </thead>
+                    <tbody data-bind="foreach:meshDevicesVersion">
+                    <tr data-bind="css: {odd: $index() % 2 == 0, even: $index() % 2 != 0}">
+                        <td><img data-bind="attr:{src: nodeTypeImg}"/></td>
+                        <td data-bind="text: deviceName"></td>
+                        <td data-bind="text: macAddress"></td>
+                        <td>
+                            <span data-bind="text: currentVersion"></span>
+                        </td>
+                        <td> 
+                            <span data-bind="visible:!checkingNewVersion,text: newVersion"></span>
+                            <img src='./img/checking.gif' data-bind="visible:checkingNewVersion"/>
+                        </td>
+                        <!-- <td data-bind="text: currentStatus"></td> -->
+                        <td>
+                            <!-- <a class="btn btn-primary btn-sm" data-trans="mesh_fota_check_new_version" data-bind="visible:canCheckNewVersion,click: $root.meshDeviceCheckVersion"></a> -->
+                            <input class="btn btn-primary btn-sm" type="button" data-bind="enable: notLastestVersion, css: {disabled: !notLastestVersion},click: $root.meshDeviceUpdateVersion,attr: {id: 'update_btn_'+idx},value: updateBtnText"/>
+                            <!-- <a class="btn btn-primary btn-sm" data-trans="cancel" data-bind="visible:canUpdateNewVersion,click: $root.meshDeviceCannelUpdateVersion"></a> -->
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="form-buttons">
+                    <input id="updateAllNodeBtnApply" type="button" class="btn btn-primary" data-trans="mesh_fota_update_all_device" data-bind="click:meshDeviceCheckUpdateAllDevices"/>
+                </div>
+
+                <div class="form-note">
+                    <div class="notes-title">&nbsp;</div>
+                    <ul class="notes-content">
+                        <li data-trans="mesh_network_fota_note"></li>
+                    </ul>
+                </div>
+            </div>
+                
+            </div>
+    </div>
+    </div>
+</div>
+</div>

@@ -1,0 +1,42 @@
+<div id="innerContainer">
+    <div class="row header-row">
+        <div class="col-xs-1">
+            <a href="#internet_setting">
+                <img alt="" src="img/arrow-back.png?v=1713928932701">
+            </a>
+        </div>
+        <div class="col-xs-11">
+            <div class="form-title">
+                <h1 data-trans='lock_band_fixed'></h1>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-1 margin-top-15">
+        </div>
+        <div class="col-xs-11">
+
+            <div class="form-body">
+                <div class="content">
+                    <div class="cg-live">
+                        <h3 data-trans="cg_live"></h3>
+                        <dl>
+                            <dt data-trans="cg_state"></dt><dd><b class="cg-state" data-bind="text: state, css: {'cg-ok': count() >= 3, 'cg-mid': count() == 2}"></b></dd>
+                            <dt data-trans="cg_main"></dt><dd data-bind="text: main"></dd>
+                            <dt data-trans="cg_added"></dt><dd data-bind="text: added"></dd>
+                            <dt data-trans="signal"></dt><dd class="cg-sig" data-bind="foreach: signal"><span data-bind="text: $data"></span></dd>
+                            <dt data-trans="cg_active"></dt><dd data-bind="text: active"></dd>
+                        </dl>
+                    </div>
+                    <div class="cg-pick">
+                        <label for="cgBandSelect" data-trans="cg_allowed"></label>
+                        <select id="cgBandSelect" class="form-control"></select>
+                        <input type="button" data-trans="apply" class="btn btn-primary" data-bind="click: apply"/>
+                    </div>
+                    <p class="cg-note" data-trans="cg_note"></p>
+                    <p class="colorRed" data-trans="band_lock_note"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

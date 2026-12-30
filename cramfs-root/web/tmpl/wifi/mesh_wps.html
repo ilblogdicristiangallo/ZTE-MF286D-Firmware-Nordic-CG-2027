@@ -1,0 +1,140 @@
+<div id="innerContainer">
+    <div class="row header-row">
+        <div class="col-xs-1">
+            <a href="#home">
+                <img alt="" src="img/arrow-back.png?v=1713928932701">
+            </a>
+        </div>
+        <div class="col-xs-11">
+            <div class="form-title form-title-multi">
+                <h1 data-trans='wifi_wireless_settings'></h1>
+                <p data-trans="wifi_main_sub_title"></p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-1 margin-top-15">
+        </div>
+        <div class="col-xs-11">
+
+<div class="form-body">
+    <div class="row meun-nav-new">
+        <a href="#home">
+            <img alt="" src="img/Wi-Fi_nav.png?v=1713928932701">
+        </a>
+    </div>
+    <form id="frmWifiSwitch" role="form">
+        <div class="content margin-top-20">
+            <div class="row form-group" data-bind="visible: hasWifiSwitch">
+                <label class="col-xs-4 side-right" data-trans="wifi_switch"></label>
+                <div class="col-xs-6">
+                    <div class="row">
+                        <div class="col-xs-4">
+                            <input type="radio" name="wifi_switch" id="wifi_switch_enable"
+                                   data-bind="checked: wifi_enable,enable:wifiStartMode()!='0'" value="1"/>
+                            <label for="wifi_switch_enable" data-trans="enable"></label>
+                        </div>
+                        <div class="col-xs-4">
+                            <input type="radio" name="wifi_switch" id="wifi_switch_disable"
+                                   data-bind="checked: wifi_enable,enable:wifiStartMode()!='0'" value="0"/>
+                            <label for="wifi_switch_disable" data-trans="disable"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-buttons">
+                <input id="wifi_switch_apply" type="submit" class="btn btn-primary" data-trans='apply' data-bind="enable:wifiStartMode()!='0'"/>
+                <!--input id="wifi_switch_cancel" type="button" class="btn-1 " data-bind='click: function(){clear("switch");}' data-trans='cancel'/-->
+            </div>
+        </div>
+    </form>
+
+    <ul class="nav nav-tabs nav-justified margin-top-20 margin-bottom-20" role="tablist">
+        <li class="width-32p"><a href="#mesh_ssid_setting" data-trans="multi_ssid_1"></a></li>
+        <li class="width-18p" data-bind="visible: hasMultiSSID"><a href="#wifi_mesh_guest" data-trans="multi_ssid_2"></a></li>
+        <li class="active width-50p"><a href="#wps" data-trans="wps"></a></li>        
+        <li class="width-26p hide"><a style="padding-left: 13px;padding-right: 13px" class="padding-left-right-13" href="#wifi_guest_manage" data-trans="wifi_guest_manage"></a></li>
+    </ul>
+    <form id='wpsForm' role="form">
+        <div class="form-title">
+            <h2 data-trans="mesh_wifi_wps"></h2>
+        </div>
+        <div class="content">
+		<div class="row form-group">
+            <label class="col-xs-4 side-right" data-trans="wps"></label>
+            <div class="col-xs-6">
+
+                    <div class="col-xs-4" style="padding-left: 0">
+                        <input type="radio" name="wpsMode" id="pinMode" data-bind="checked: wpsType,enable:false" value="PIN"/>
+                        <label for="pinMode" data-trans="wps_pin"></label>
+                    </div>
+                    <div class="col-xs-6">
+                        <input type="text" name="txtPin" id="txtPin" data-bind="value: wpsPin, enable: wpsType() == 'PIN' && false, valueUpdate: 'keypress'" class="required margin-left-5  form-control" maxlength="9"/>
+                    </div>
+            </div>
+        </div>
+        <div class="row form-group">
+            <label class="col-xs-4 side-right"></label>
+            <div class="col-xs-6">
+                <input type="radio" name="wpsMode" id="pbcMode" data-bind="checked: wpsType" value="PBC"/>
+                <label for="pbcMode" data-trans="wps_pbc"></label>
+            </div>
+        </div>
+        <div class="form-buttons">
+            <input type="submit" data-bind="enable: wpsType() != '', css:{disabled: wpsType() == ''}" class="btn btn-primary" data-trans='apply'/>
+        </div>
+        <div class="form-note">
+            <div class="notes-title">&nbsp;</div>
+            <ul class="notes-content">
+                <li data-trans="wps_note_all"></li>
+                <li data-trans="wps_note_pin"></li>
+                <li data-trans="wps_note_pbc"></li>
+                <li data-trans="wps_note_wait"></li>
+            </ul>
+        </div>
+        </div>
+    </form>
+
+    <form id='wpsGuestForm' role="form" data-bind="visible:multi_ssid_enable()==1">
+        <div class="form-title">
+            <h2 data-trans="mesh_wifi_wps_guest"></h2>
+        </div>
+        <div class="content">
+		<div class="row form-group">
+            <label class="col-xs-4 side-right" data-trans="wps"></label>
+            <div class="col-xs-6">
+
+                    <div class="col-xs-4" style="padding-left: 0">
+                        <input type="radio" name="wpsMode" id="pinMode" data-bind="checked: wpsType_guest,enable:false" value="PIN"/>
+                        <label for="pinMode" data-trans="wps_pin"></label>
+                    </div>
+                    <div class="col-xs-6">
+                        <input type="text" name="txtPin" id="txtPin" data-bind="value: wpsPin_guest, enable: wpsType_guest() == 'PIN'&&false, valueUpdate: 'keypress'" class="required margin-left-5  form-control" maxlength="9"/>
+                    </div>
+            </div>
+        </div>
+        <div class="row form-group">
+            <label class="col-xs-4 side-right"></label>
+            <div class="col-xs-6">
+                <input type="radio" name="wpsMode" id="pbcMode" data-bind="checked: wpsType_guest" value="PBC"/>
+                <label for="pbcMode" data-trans="wps_pbc"></label>
+            </div>
+        </div>
+        <div class="form-buttons">
+            <input type="submit" data-bind="enable: wpsType_guest() != '', css:{disabled: wpsType_guest() == ''}" class="btn btn-primary" data-trans='apply'/>
+        </div>
+        <div class="form-note">
+            <div class="notes-title">&nbsp;</div>
+            <ul class="notes-content">
+                <li data-trans="wps_note_all"></li>
+                <li data-trans="wps_note_pin"></li>
+                <li data-trans="wps_note_pbc"></li>
+                <li data-trans="wps_note_wait"></li>
+            </ul>
+        </div>
+        </div>
+    </form>
+</div>
+    </div>
+</div>
+</div>

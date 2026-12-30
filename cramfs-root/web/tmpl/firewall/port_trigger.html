@@ -1,0 +1,147 @@
+<div id="innerContainer">
+    <div class="row header-row">
+        <div class="col-xs-1">
+            <a href="#firewall">
+                <img alt="" src="img/arrow-back.png?v=1713928932701">
+            </a>
+        </div>
+        <div class="col-xs-11">
+            <div class="form-title">
+                <h1 data-trans='port_trigger'></h1>
+            </div>
+        </div>
+    </div>
+<div class="row">
+    <div class="col-xs-1 margin-top-15">
+
+    </div>
+    <div class="col-xs-11">
+
+<div class="form-body margin-top-20">
+    <div class="row meun-nav-new">
+        <a href="#firewall">
+            <img alt="" src="img/setting.png?v=1713928932701">
+        </a>
+    </div>
+    <div>
+        <form id="portTriggerForm">
+            <div class="form-title">
+                <h2 data-trans="port_trigger_setting"></h2>
+            </div>
+            <div class="content">
+                <div class="row form-group">
+                    <label class="col-xs-3 side-right" for="txtName" data-trans="name"></label>
+                    <div class="col-xs-9">
+                        <div class="row">
+                            <div class="col-xs-8">
+                                <input type="text" name="txtName" id="txtName" data-bind="value: portTriggerName" class="required form-control" maxlength="30"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+				<div class="row form-group">
+					<label class="col-xs-3 side-right" data-trans="sd_card_status"></label>
+					<div class="col-xs-9">
+						<div class="row">
+							<div class="col-xs-4">
+								<input type="radio" name="serverGrp" id="statusEnable" data-bind="checked: portTriggerStatus" value="1"/>
+								<label for="serverEnable" data-trans="enable"></label>
+							</div>
+							<div class="col-xs-4">
+								<input type="radio" name="serverGrp" id="statusDisable" data-bind="checked: portTriggerStatus" value="0"/>
+								<label for="serverDisable" data-trans="disable"></label>
+							</div>
+						</div>
+					</div>
+				</div>
+                <div class="row form-group">
+                    <label class="col-xs-3 side-right" for="txtTriggerPort" data-trans='trigger_port'></label>
+                    <div class="col-xs-9">
+                        <div class="row">
+                            <div class="col-xs-8">
+                                <input id='txtTriggerPort' name="txtTriggerPort" type="text" data-bind="value: portTrigger"
+                                       class="required rangeInput form-control" maxlength="5"/>
+                            </div>
+                            
+                            <label class="col-xs-4" id='rangeLabel'>(1~65535)</label>
+                        </div>
+                    </div>
+                    <div class="col-xs-9 col-md-offset-3" id="portRangeErrorDiv"></div>
+                </div>
+                <div class="row form-group">
+                    <label class="col-xs-3 side-right" for="protocol" data-trans="trigger_protocol"></label>
+                    <div class="col-xs-6">
+                        <select id="protocol" class="form-control" data-transid="protocol" data-bind="options: modes, value: selectedMode, optionsText: transOption('protocol'), optionsValue: 'value'"></select>
+                     </div>
+                </div>
+				<div class="row form-group">
+                    <label class="col-xs-3 side-right" for="protocol" data-trans="open_protocol"></label>
+                    <div class="col-xs-6">
+                        <select id="openProtocol" class="form-control" data-transid="protocol" data-bind="options: modes, value: selectedOpenMode, optionsText: transOption('protocol'), optionsValue: 'value'"></select>
+                     </div>
+                </div>
+                <div class="row form-group">
+                    <label class="col-xs-3 side-right" for="txtTriggerOpenPort" data-trans='trigger_open_port'></label>
+                    <div class="col-xs-9">
+                        <div class="row">
+                            <div class="col-xs-8">
+                                <input id='txtTriggerOpenPort' name="txtTriggerOpenPort" type="text" data-bind="value: openPortTrigger"
+                                       class="required rangeInput form-control" maxlength="11"/>
+                            </div>
+                            
+                            <label class="col-xs-4" id='openPortLabel'>(1~65535)</label>
+                        </div>
+                    </div>
+                    <div class="col-xs-9 col-md-offset-3" id="openPortRangeErrorDiv"></div>
+                </div>
+            </div>
+            <div class="form-buttons">
+                <input type="submit" class="btn btn-primary" data-trans="apply"/>
+            </div>
+            <div class="form-note">
+                <div class="notes-title">&nbsp;</div>
+                <ul class="notes-content">  
+                    <li data-trans="apply_action_note"></li>
+                    <li data-trans="port_trigger_note_all"></li>
+					<li data-trans="port_trigger_note_trigger_protocol"></li>
+                    <li data-trans="port_trigger_note_trigger_port"></li>
+                    <li data-trans="port_trigger_note_open_protocol"></li>
+					<li data-trans="port_trigger_note_open_prot"></li>
+                    <li data-trans="rule_max_note_2"></li>
+					<!--<li data-trans="apn_set_recommend" data-bind="visible:language() =='fi' || language() =='en'"></li>-->
+                </ul>
+            </div>
+        </form>
+        <form id="portTriggerListForm">
+            <div class="form-title">
+                <h2 data-trans="port_trigger_list"></h2>
+            </div>
+            <div class="content">
+                <div id="portTriggers" class="fixTableScroll" data-bind="simpleGrid: gridTemplate"></div>
+            </div>
+            <div class="form-buttons">
+                <input type="submit" class="btn btn-primary" data-trans="delete" data-bind="enable: gridTemplate.checkedCount() > 0"/>
+            </div>
+        </form>
+    </div>
+</div>
+        <div class="form-body">
+            <div class="content margin-top-20 line-height-30">
+                <div class="row">
+                   <div style="padding-left:15px" class="line-height-40 margin-right-20" >
+                        <a style="text-decoration: underline;" data-trans="bind_ip_mac_goto" href="#bind_addr_lan">
+
+                        </a>
+                    </div>
+                </div>
+            </div>
+             <div class="form-note">
+                <div class="notes-title">&nbsp;</div>
+                <ul class="notes-content">  
+                    <li data-trans="bind_ip_mac_goto_help"></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

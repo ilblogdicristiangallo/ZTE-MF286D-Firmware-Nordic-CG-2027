@@ -1,0 +1,442 @@
+<div id="innerContainer">
+    <div class="row header-row">
+        <div class="col-xs-1">
+            <a href='#home'>
+                <img alt="" src="img/arrow-back.png?v=1713928932701">
+            </a>
+        </div>
+        <div class="col-xs-11">
+            <div class="form-title">
+                <h1 data-trans='mesh_network_info'></h1>
+                <p data-trans='mesh_network_settings_subtitle'></p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-1 margin-top-15">
+        </div>
+        <div class="col-xs-11">
+            <div class="row meun-nav-new">
+                <a href="#home">
+                    <img alt="" src="img/mesh_network.png?v=1713928932701">
+                </a>
+            </div>
+            
+            <div class="row">
+                <div class="margin-top-20">
+                    <div class="row form-group margin-top-20" data-bind="css: {'margin-top-20': isDeployed() > 1, 'margin-top-50': isDeployed()<=1}">
+                        <label class="col-xs-3 side-right" data-trans="mesh_network_switch" style="padding:0"></label>
+                        <div class="col-xs-9 text-left">
+                            <a class="switch_checkbox" href="javascript: void(0)" data-bind="value:meshSwitchStatus,click: setMeshSwitch , css: {'checkbox_new_on': meshSwitchStatus()== 1, 'checkbox_new_off': meshSwitchStatus() != 1}"></a>
+                        </div>
+                    </div>
+                    <div class="row form-group" data-bind="visible:meshSwitchStatus()== 1">
+                        <label class="col-xs-3 side-right" data-trans="mesh_current_status" style="padding:0"></label>
+                        <label class="col-xs-9 text-left" data-bind="text: meshNetworkStatus"></label>
+                    </div>
+                    <!--div class="row form-group" data-bind="visible:isDeployed() <= 1">
+                        <label class="col-xs-3 side-right" data-trans="mesh_network_device_type" style="padding:0"></label>
+                        <label class="col-xs-9 text-left" data-bind="attr:{'data-trans':meshNetworkDeviceTypeTrans}, text: meshNetworkDeviceType"></label>
+                    </div>
+                    <div class="row form-group" data-bind="visible:isDeployed() > 1">
+                        <label class="col-xs-3 side-right" data-trans="no_ssid" style="padding:0"></label>
+                        <label class="col-xs-9 text-left" data-bind="text: ssidName24g"></label>
+                    </div-->
+                </div>                
+            </div>
+            <div style="height: 250px;" id="mesh_network_map_div">
+                    <div data-bind="attr:{'class': meshNetSketchMap}" style="margin-left: 155px;">
+                        <div class="row" data-bind="visible: meshSwitchStatus()=='1'">
+                            <div style="position: relative">
+                                <!-- <div id="h_internet_status_uprate">
+                                    <div class="line-height-20">     
+                                        <div><span data-bind="text: wanIpAddress"></span></div>
+                                    </div>
+                                </div> -->
+                                <div id="h_mesh_device_list_div">
+                                    <a href="#mesh_device_list" id="h_mesh_device_list_btn"></a>
+                                </div>
+								<div id="main_node_ip" data-bind="visible:isDeployed() > 1">
+									<span data-bind="text: mainNodeMac">0</span>
+								</div>
+								<div id="main_node_connect_num" data-bind="visible:isDeployed() > 1">
+									<label class="meshGraphItem" data-bind="text: mainNodeLocation,attr:{'title':mainNodeLocationTitle}" i18n="false"></label><span class="meshGraphItem" title="mesh_wifi_station_info" i18n="true" data-bind="text: mainNodeConnectNum">0</span>
+								</div>
+								<div id="sub0_node_ip" data-bind="visible:isDeployed() > 1">
+									<span data-bind="text: sub0NodeMac">0</span>
+								</div>
+								<div id="sub0_node_connect_num" data-bind="visible:isDeployed() > 1">
+									<label class="meshGraphItem" data-bind="text: sub0NodeLocation,attr:{'title':sub0NodeLocationTitle}" i18n="false"></label><span class="meshGraphItem" title="mesh_wifi_station_info" i18n="true" data-bind="text: sub0NodeConnectNum">0</span>
+								</div>
+								<div id="sub1_node_ip" data-bind="visible:isDeployed() > 2">
+									<span data-bind="text: sub1NodeMac">0</span>
+								</div>
+								<div id="sub1_node_connect_num" data-bind="visible:isDeployed() > 2">
+									<label class="meshGraphItem" data-bind="text: sub1NodeLocation,attr:{'title':sub1NodeLocationTitle}" i18n="false"></label><span class="meshGraphItem" title="mesh_wifi_station_info" i18n="true" data-bind="text: sub1NodeConnectNum">0</span>
+								</div>
+								<div id="sub2_node_ip" data-bind="visible:isDeployed() > 3">
+									<span data-bind="text: sub2NodeMac">0</span>
+								</div>
+								<div id="sub2_node_connect_num" data-bind="visible:isDeployed() > 3">
+									<label class="meshGraphItem" data-bind="text: sub2NodeLocation,attr:{'title':sub2NodeLocationTitle}" i18n="false"></label><span class="meshGraphItem" title="mesh_wifi_station_info" i18n="true" data-bind="text: sub2NodeConnectNum">0</span>
+								</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+<div data-bind="visible:meshSwitch() == '1' && !meshIsDeployed() && false">
+<form id="meshRoleSettingForm">
+    <div class="form-body margin-top-20">
+        <div class="content">
+            <div class="row form-group">
+                <div class="col-xs-5 margin-top-20">
+                    <div class="row form-group padding-left-15">
+                        <label class="col-xs-4 side-right" data-trans="net_status" style="padding:0"></label>
+                        <label class="col-xs-8 text-left" data-bind="text: meshNetworkStatus"></label>
+                    </div>
+                    <div class="row form-group padding-left-15">
+                        <label class="col-xs-4" data-trans="network_mode" style="padding:0"></label>
+                        <label class="col-xs-8 text-left" data-bind="text: currentWorkMode"></label>
+                    </div>
+                </div>
+                <div class="col-xs-7 margin-top-20">
+                    <div class="row form-group">
+                        <img class="paddingbottom6" id="meshNetMap" data-bind="attr: {src: meshNetRoleGraph}"/>
+                    </div>
+                </div>
+            </div>
+            <div class="row form-group padding-left-15">
+                <label class="col-xs-1" data-trans="tips_title" style="padding:0"></label>
+                <a href="javascript: void(0)" id="showHelpInfo" tabindex="0">
+                    <img class="help-note" src='./img/help_info.png?v=1713928932701'/>
+                </a>
+            </div>
+            <div id='tipsNote' class="hide">
+                <div class="row form-group" style='padding:0 10px'>
+                    <label class="col-xs-12" data-trans="mesh_role_setting_note" style="padding:0"></label>
+                </div>
+            </div>
+            
+            <div class="row form-group margin-top-50 hide">
+                <label class="col-xs-3 side-right" data-trans="mesh_device_type"></label>
+                <div class="col-xs-6">
+                    <div class="row">
+                        <div class="col-xs-5">
+                            <input type="radio" name="roleGrp" id="mainRole" data-bind="checked: meshDeviceRole" value="0"/>
+                            <label for="mainRole" data-trans="mesh_device_type_main"></label>
+                        </div>
+                        <div class="col-xs-5">
+                            <input type="radio" name="roleGrp" id="subRole" data-bind="checked: meshDeviceRole" value="1"/>
+                            <label for="subRole" data-trans="mesh_device_type_sub"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-buttons hide">
+            <input type="submit" class="btn btn-primary" data-trans="apply"/>
+        </div>
+    </div>
+</form>
+
+<div class="form-body" data-bind="visible:meshDeviceRole()=='0' && pageState() == page.setssid">
+    <form id="frmSSID1">
+        <div class="form-title">
+            <h2 data-trans="wifi_basic_24g_5g"></h2>
+        </div>
+        <div class="content">
+            <div class="row form-group">
+                <label class="col-xs-4 side-right" for="ssid" data-trans="network_name"></label>
+                <div class="col-xs-6">
+                    <input type="text" name="meshssid" data-bind="value: meshssid" id="meshssid" class="required form-control" maxlength="32"/>
+                </div>
+            </div>
+            <div class="row form-group">
+                <label class="col-xs-4"></label>
+                <div class="col-xs-8 label-absolute">
+                    <p class="checkbox" data-bind="css:{'checkbox_selected': broadcast() == '0'}">
+                        <input id="broadcastCheckbox" name="broadcastCheckbox" type="checkbox" data-bind="checked: broadcast() == '0'" value="1"/>
+                    </p>
+                    <label data-trans="wifi_broadcast_desc"></label>
+                </div>
+            </div>
+            <div class="row form-group">
+                <label class="col-xs-4 side-right" for='mode' data-trans='security_mode'></label>
+
+                <div class="col-xs-6">
+                    <select data-transid='security_mode' id="securityMode" class="form-control"
+                            data-bind="options: securityModes, value: selectedSecurityMode, optionsText: transOption('security_mode'), optionsValue: 'value', event:{change: securityModeChangeHandler}"></select>
+                </div>
+            </div>
+            <div id="passwordContainer" class="row form-group" data-bind='visible: selectedSecurityMode() != "OPEN"'>
+                <label class="col-xs-4 side-right" for='pass' data-trans='pass_phrase'></label>
+
+                <div class="col-xs-6">
+                    <input id='pass' name="pass" type="password" data-bind="value: passPhrase,visible:!showPassword()" class="required form-control"
+                           minlength='8' maxlength='63'/>
+                    <input id='passShow' name="passShow" type="text" data-bind="value: passPhrase,visible:showPassword()" class="required form-control"
+                           minlength='8' maxlength='63'/>
+                    <div class="margin-top-10">
+                        <p class="checkbox" data-bind="css:{'checkbox_selected': showPassword()}, click: showPasswordHandler"
+                           manualControl="true">
+                            <input id="showPassword" type="checkbox" data-bind="checked:showPassword"/>
+                        </p>
+                        <label class="floatleft lineheight25 margintop5" data-trans="display_password"></label>
+                    </div>
+                    <div id="lblShowPassword" class="clear"></div>
+                </div>
+            </div>
+        </div>
+        <div class="form-buttons">
+            <input id="ssid1_apply" type="submit" class="btn btn-primary" data-trans='apply'/>
+        </div>
+    </form>
+    <div class="form-note">
+        <div class="notes-title">&nbsp;</div>
+        <ul class="notes-content">
+            <li data-trans="wifi_basic_note_network_name"></li>
+            <li data-trans="wifi_basic_note_security_mode"></li>
+            <li class="no-style">
+                <ul>
+                    <li data-trans="wifi_basic_note_no_encryption"></li>
+                    <li data-trans="wifi_basic_note_wpa_psk_aes"></li>
+                    <li data-trans="wifi_basic_note_wpa_psk"></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div data-bind="visible:meshDeviceRole()=='1' && pageState() == page.list">
+    <h3 class="form-title" data-trans="ap_station_hotspot_list"></h3>
+    <div>
+        <input id="btnScan" type="button" class="btn btn-primary" data-trans="scan" data-bind="click:searchHotspot"/>
+        <input id="btnAddNetwork" type="button" class="btn btn-primary" data-trans="ap_add_network" data-bind="click:openAddPage"/>
+    </div>
+    <div class="ko-grid-container" style="overflow:auto;margin-right: 10px;">
+        <table cellPadding="0" cellSpacing="0" id="scanList" class="margin-top-15 table table-striped table-hover ko-grid colorHoverTable table-fixed" >
+            <thead></thead>
+            <tbody data-bind="foreach:apSearchList">
+            <tr data-bind="css:{odd:$index()%2==0,even:$index()%2==1},attr:{id:'scanlist_tr'+index}">
+                <td >
+                    <label data-bind="text:ssid"></label><br/>
+                    <label data-bind="text:authMode_show"></label>
+                </td>
+                <td >
+                    <img data-bind="attr:{src:imgSignal}"/>
+                </td>
+                <td style="padding-right: 10px;text-align: right">
+                    <input type="button" class="btn btn-primary" data-trans="connect" data-bind="attr:{id:'scanBtnConnect'+index},visible:connectStatus=='0'" onclick="connectAction(this)"/>
+                    <input type="button" class="btn btn-primary" data-trans="disconnect" data-bind="attr:{id:'scanBtnDisconnect'+index},visible:connectStatus=='1'" onclick="disconnectAction(this)"/>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<form id="frmAdd" data-bind="visible:pageState() == page.add || pageState() == page.edit">
+    <h3 class="form-title" data-trans="ap_station_add_hotspot" data-bind="visible:pageState() == page.add"></h3>
+    <h3 class="form-title" data-trans="ap_station_edit_hotspot" data-bind="visible:pageState() == page.edit"></h3>
+    <div class="content">
+        <div class="row form-group">
+            <label class="col-xs-4 side-left" for="txtSSID" data-trans='ssid_title'></label>
+            <div class="col-xs-6">
+                <input type="text" name="txtSSID" id="txtSSID" class="required form-control" data-bind="value:ssid"  maxlength="32"/>
+            </div>
+        </div>
+        <div class="row form-group">
+            <label class="col-xs-4 side-left" for='mode' data-trans='security_mode'></label>
+            <div class="col-xs-6">
+                <select class="form-control" data-transid='ap_station_security_mode' id="mode"
+                        data-bind="options: modes, value: authMode, optionsText: transOption('ap_station_security_mode'), optionsValue: 'value'"></select>
+            </div>
+        </div>
+        <div class="row form-group" data-bind='visible: authMode() == "OPEN"'>
+            <label class="col-xs-4 side-left" for='selEncryptType' data-trans='ap_station_encrypt_type'></label>
+            <div class="col-xs-6">
+                <select class="form-control" id="selEncryptType" data-bind="value: selectedencryptType, optionsValue: 'value'">
+                    <option value="NONE" data-trans="ap_station_encrypt_type_none"></option>
+                    <option value="WEP" data-trans="ap_station_encrypt_type_wep"></option>
+                </select>
+            </div>
+        </div>
+        <div class="row form-group"
+             data-bind='visible:  (authMode() == "OPEN" && selectedencryptType() == "WEP") || authMode() == "SHARED"'>
+            <label class="col-xs-4 side-left" for='selWepKeyType' data-trans='ap_station_wep_default_key'></label>
+            <div class="col-xs-6">
+                <select class="form-control" id="selWepKeyType" data-transid='ap_station_wep_key' data-bind="options: keyIDMode, value: keyID,optionsText: transOption('ap_station_wep_key'), optionsValue: 'value'">
+                </select>
+            </div>
+        </div>
+        <div class="row form-group" data-bind='visible: (authMode() == "OPEN" && selectedencryptType() == "WEP") || authMode() == "SHARED"'>
+            <label class="col-xs-4 side-left" for='txtWepKey' data-trans='ap_station_wep_key'></label>
+            <div class="col-xs-6">
+                <input id='pwdWepKey' name="pwdWepKey" type="password" class="required form-control"
+                       data-bind="value: password,visible:!showPassword()" maxlength='26'/>
+                <input id='txtWepKey' name="txtWepKey" type="text" class="required form-control"
+                       data-bind="value: password,visible:showPassword()" maxlength='26'/>
+                <div class="margin-top-10">
+                    <p class="checkbox" data-bind="css:{'checkbox_selected': showPassword()}, click: showPasswordHandler" manualControl="true">
+                        <input id="showPassword" name="showPassword" type="checkbox" data-bind="checked: showPassword"/>
+                    </p>
+                    <label data-trans="display_password"></label>
+                </div>
+                <div id="lblshowWEPPassword" class="clear"></div>
+            </div>
+        </div>
+        <div class="row form-group" data-bind='visible: authMode() == "WPAPSK" || authMode() == "WPA2PSK" || authMode() == "WPAPSKWPA2PSK" '>
+            <label class="col-xs-4 side-left" data-trans='ap_station_cipher'></label>
+            <div class="col-xs-6">
+                <div class="row">
+                    <div class="col-xs-4">
+                        <input name="cipher" id="cipher_TKIP" value="TKIP" type="radio"
+                               data-bind="checked: encryptType_WPA">
+                        <label for="cipher_TKIP" data-trans="ap_station_cipher_TKIP"></label>
+                    </div>
+                    <div class="col-xs-4">
+                        <input name="cipher" id="cipher_AES" value="CCMP" type="radio"
+                               data-bind="checked: encryptType_WPA">
+                        <label for="cipher_AES" data-trans="ap_station_cipher_AES"></label>
+                    </div>
+                    <div class="col-xs-4">
+                        <input name="cipher" id="cipher_AUTO" value="TKIPCCMP" type="radio"
+                               data-bind="checked: encryptType_WPA">
+                        <label for="cipher_AUTO" data-trans="ap_station_cipher_AUTO"></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row form-group" data-bind='visible: authMode() == "WPAPSK" || authMode() == "WPA2PSK" || authMode() == "WPAPSKWPA2PSK" '>
+            <label class="col-xs-4 side-left" for='txtWPAKey' data-trans='pass_phrase'></label>
+            <div class="col-xs-6">
+                <input id='pwdWPAKey' name="pwdWPAKey" type="password" class="required form-control"
+                       data-bind="value: password,visible:!showPassword()" minlength='8' maxlength='63'/>
+                <input id='txtWPAKey' name="txtWPAKey" type="text" class="required form-control"
+                       data-bind="value: password,visible:showPassword()" minlength='8' maxlength='63'/>
+                <div class="margin-top-10">
+                    <p class="checkbox" data-bind="css:{'checkbox_selected': showPassword()}, click: showPasswordHandler" manualControl="true">
+                        <input id="showWPAPassword" name="showWPAPassword" type="checkbox" data-bind="checked: showPassword"/>
+                    </p>
+                    <label data-trans="display_password"></label>
+                </div>
+                <div id="lblshowWPAPassword" class="clear"></div>
+            </div>
+        </div>
+        <div class="form-buttons">
+            <input id="btnCancel" type="button" class="btn btn-primary" data-trans="cancel" data-bind="click:openListPage"/>
+            <input id="btnAdd" type="submit" class="btn btn-primary" data-trans="apply"/>
+        </div>
+    </div>
+</form>
+
+    <div id="addListDiv" data-bind="visible:pageState() == page.addlist">
+        <h3 class="form-title" data-trans="edit_internet_wifi_access_points"></h3>
+        <div class="content">
+            <!--<div data-trans="ap_station_note2" class="font13" style="line-height:20px"></div>-->
+            <div class="form-buttons">
+                <input id="btnnext_step" type="button" class="btn btn-primary" data-trans="next_step_sort" onClick="wifiSpotSortNext('previous')" />
+                <input id="btnPrevious"  type="button" class="btn btn-primary" data-trans="prev_step_sort" onClick="wifiSpotSortNext('next')" />
+            </div>
+            <div class="ko-grid-container" style="overflow:auto;margin-right: 20px;">
+                <table cellPadding="0" cellSpacing="0" id="addList" class=" margin-top-15 table table-striped table-hover ko-grid colorHoverTable table-fixed">
+                    <thead></thead>
+                    <tbody data-bind="foreach:apAddList">
+                        <tr data-bind="css:{odd:$index()%2==0,even:$index()%2==1},attr:{id:'scanlist_tr'+index}">
+                            <td>
+                                <input type="radio" name="addListRadio" data-bind="attr:{id:'addListRadio'+index}">
+                            </td>
+                            <td >
+                                <label data-bind="text:ssid"></label><br/>
+                                <label data-bind="text:authMode_show"></label>
+                            </td>
+                            <td style="padding-right: 0px;text-align: right">
+                                <input type="button" class="btn btn-primary" data-trans="edit" data-bind="attr:{id:'addListBtnEdit'+index}" onclick="openAddListEditPage(this)"/>
+                                <input type="button" class="btn btn-primary" data-trans="delete" data-bind="attr:{id:'addListBtnDel'+index}" onclick="deleteHotspot()"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="form-buttons">
+                <input id="addCancel" type="button" class="btn btn-primary" data-trans="back" data-bind="click:openListPage"/>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div data-bind="visible:meshSwitch() == '1' && meshIsDeployed()||true">
+        <div class="form-body margin-top-20">
+            <div class="content">
+                <div class="row form-group">
+                    <label class="col-xs-2 side-right"></label>
+                    <div class="col-xs-1">
+                        <span>
+                            <img class="paddingbottom6 hide" id="meshNetMap" src="./img/mesh_deployed_success.png?v=1713928932701"/>
+                        </span>
+                    </div>
+                    <label class="col-xs-8 side-right" data-trans="mesh_is_deployed_introduce" style="padding:0" data-bind="visible:isDeployed() > 1"></label>
+					<label class="col-xs-8 side-right" data-trans="mesh_off_network_not_deployed_note" style="padding:0" data-bind="visible:isDeployed() <= 1"></label>
+                </div>
+                <div style="border-bottom:1px solid #000;"></div>
+                <div data-trans="mesh_switch_note_title"></div>
+                <div data-trans="mesh_switch_note_1"></div>
+                <div data-trans="mesh_switch_note_2"></div>
+                <div data-trans="mesh_switch_note_3"></div>
+                <div data-trans="mesh_how_to_do" id="meshHowToDoDiv" style="cursor: pointer;" class="howToDoCurSorRight"></div>                
+                <div id="meshHowToDoGif" class="row form-group" style="display:none">
+                    <div class="col-xs-5">
+                        <div class="row form-group" style="text-align: center;">
+                            <span>
+                                <img class="paddingbottom6" id="meshNetCase1" src="./img/mesh_add_node_case_one.gif"/>
+                            </span>
+                        </div>
+                        <div class="row form-group">
+                            <label class="col-xs-1 side-right"></label>
+                            <label class="col-xs-11 side-right" data-trans="mesh_network_add_node_case1"></label>
+                        </div>
+                    </div>
+                    <div class="col-xs-2"></div>
+                    <div class="col-xs-5">
+                        <div class="row form-group" style="text-align: center;">
+                            <span>
+                                <img class="paddingbottom6" id="meshNetCase2" src="./img/mesh_add_node_case_two.gif"/>
+                            </span>
+                        </div>
+                        <div class="row form-group">
+                            <label class="col-xs-1 side-right"></label>
+                            <label class="col-xs-11 side-right" data-trans="mesh_network_add_node_case2"></label>
+                        </div>
+                    </div>
+                </div>
+                <div data-trans="mesh_swithc_note_tips"></div>     
+            </div>
+
+        </div>
+    </div>
+
+    <div data-bind="visible:meshSwitch() != '1'&&false">
+        <div class="form-body margin-top-20">
+            <div class="content">
+                <div class="row form-group">
+                    <label class="col-xs-4 side-right"></label>
+                    <div class="col-xs-6">
+                        <span>
+                            <img class="paddingbottom6" id="meshNetMap" src="./img/mesh_not_deployed.png?v=1713928932701"/>
+                        </span>
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <label class="col-xs-3 side-right"></label>
+                    <label class="col-xs-8 side-right" data-trans="mesh_switch_is_off"></label>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    </div>
+</div>
+</div>

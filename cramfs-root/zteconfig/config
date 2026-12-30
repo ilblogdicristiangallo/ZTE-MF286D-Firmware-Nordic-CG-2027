@@ -1,0 +1,14 @@
+#The word of "Default" must not be removed
+Default
+############Version config############
+cr_version=Nordic_MF286D_B14
+cr_inner_version=CR_TELIAMF286DV1.0.0B14
+integrate_version=TELIA_MF286DV1.0.1B02
+integrate_release_version=TELIA_MF286DV1.0.1B02
+hardware_version=MF286DHW1.0
+############New config############
+model_name=MF286D
+telnet_enable=1
+############The last one############
+nvc_reserved=1
+############The end############
